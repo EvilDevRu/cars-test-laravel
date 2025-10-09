@@ -1,0 +1,7 @@
+LANG=ru_RU.UTF-8
+
+#
+# * * * * * /usr/local/bin/php /var/www/html/project/artisan
+#
+
+* * * * * /usr/local/bin/php /var/www/html/project/artisan schedule:run >> /dev/null 2>&1

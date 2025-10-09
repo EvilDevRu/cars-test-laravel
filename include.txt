@@ -1,0 +1,10 @@
+/docker/.composer/.gitignore
+/docker/containers/postgres/var/lib/postgresql/.gitignore
+/html/bootstrap/cache/.gitignore
+/html/storage/app/public/.gitignore
+/html/storage/framework/cache/.gitignore
+/html/storage/framework/cache/data/.gitignore
+/html/storage/framework/sessions/.gitignore
+/html/storage/framework/testing/.gitignore
+/html/storage/framework/views/.gitignore
+/html/storage/logs/.gitignore

@@ -1,0 +1,16 @@
+.git
+/.env
+/html/.env
+/docker-compose.override.yml
+/docker/.composer/*
+/docker/containers/postgres/var/lib/postgresql/*
+/html/bootstrap/cache/*
+/html/storage/app/public/*
+/html/storage/framework/cache/*
+/html/storage/framework/cache/data/*
+/html/storage/framework/sessions/*
+/html/storage/framework/testing/*
+/html/storage/framework/views/*
+/html/storage/logs/*
+/html/node_modules/
+/html/public/.well-known/

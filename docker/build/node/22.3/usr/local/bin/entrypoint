@@ -1,0 +1,18 @@
+#!/bin/bash
+
+set -e
+
+APPLICATION_RUN_ID=${APPLICATION_RUN_ID:-33}
+APPLICATION_RUN_USER=${APPLICATION_RUN_USER:-"node"}
+APPLICATION_RUN_GROUP=${APPLICATION_RUN_GROUP:-"node"}
+
+if [ -x "$(command -v usermod)" ] ; then
+    usermod --uid="$APPLICATION_RUN_ID" --shell="/bin/bash" --home="/home/node" "$APPLICATION_RUN_USER"
+fi
+
+if [ -x "$(command -v groupmod)" ] ; then
+    groupmod --gid="$APPLICATION_RUN_ID" "$APPLICATION_RUN_GROUP"
+fi
+
+su --command="npm install" "$APPLICATION_RUN_USER"
+su --command="npm run dev" "$APPLICATION_RUN_USER"

@@ -1,0 +1,39 @@
+#!/bin/bash
+
+set -e
+
+APPLICATION_RUN_ID=${APPLICATION_RUN_ID:-33}
+APPLICATION_RUN_USER=${APPLICATION_RUN_USER:-"www-data"}
+APPLICATION_RUN_GROUP=${APPLICATION_RUN_GROUP:-"www-data"}
+
+PHP_XDEBUG=${PHP_XDEBUG:-false}
+
+if [ -x "$(command -v usermod)" ] ; then
+    usermod --uid="$APPLICATION_RUN_ID" --shell="/bin/bash" --home="/var/www/html" "$APPLICATION_RUN_USER"
+fi
+
+if [ -x "$(command -v groupmod)" ] ; then
+    groupmod --gid="$APPLICATION_RUN_ID" "$APPLICATION_RUN_GROUP"
+fi
+
+if [ -x "$(command -v supervisord)" ] ; then
+    su --command="supervisord --configuration /etc/supervisor/application.conf" "$APPLICATION_RUN_USER"
+fi
+
+if [ -x "$(command -v crontab)" ] ; then
+    su --command="crontab /var/spool/cron/schedule" "$APPLICATION_RUN_USER"
+
+    service cron start
+fi
+
+if [ $PHP_XDEBUG == true ] ; then
+    docker-php-ext-enable xdebug
+fi
+
+until [ -f /tmp/application-octane.stdout.log ]; do
+    echo "Waiting octane..."
+
+    sleep 1;
+done
+
+su --command="tail --follow --lines 100 --sleep-interval 5 /tmp/application-octane.stdout.log" "$APPLICATION_RUN_USER"
