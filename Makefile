@@ -18,7 +18,7 @@ shell: docker-compose.yml
 	@docker-compose exec --user="${APPLICATION_RUN_USER}:${APPLICATION_RUN_GROUP}" application bash
 
 docker/up: docker-compose.yml
-	@docker-compose up --remove-orphans --detach --wait
+	@docker-compose up --detach --remove-orphans
 
 docker/down: docker-compose.yml
 	@docker-compose down --remove-orphans

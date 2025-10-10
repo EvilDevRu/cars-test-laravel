@@ -1,0 +1,8 @@
+### Auth
+POST http://172.72.10.2/api/auth
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "password"
+}

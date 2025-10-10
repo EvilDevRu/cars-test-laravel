@@ -1,0 +1,4 @@
+### Car list
+GET http://172.72.10.2/api/car-rental?filter[date][start]=14.10.2025&filter[date][end]=16.10.2025&filter[comfort_level_id]=1
+Content-Type: application/json
+Authorization: Bearer 1|TxdkIvxS6wtyngimYWdz3AZRfveMeGE7rQLlrMQ7488e73f3

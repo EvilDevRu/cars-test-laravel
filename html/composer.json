@@ -17,7 +17,7 @@
         "orchid/crud": "^4.2",
         "orchid/platform": "^14.31",
         "predis/predis": "^2.2",
-        "spatie/laravel-query-builder": "^6.2"
+        "spatie/laravel-query-builder": "^6.3"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -36,7 +36,6 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-            "app/Foundation/helpers.php"
         ]
     },
     "autoload-dev": {
